@@ -2,20 +2,20 @@
 schema_version: 1
 
 context:
-  version: "0.67b1"
+  version: "0.67b2"
 
 package:
   name: opentelemetry-instrumentation-kafka-python
   version: ${{ version }}
 
 source:
-  url: https://pypi.org/packages/source/o/opentelemetry-instrumentation-kafka-python/opentelemetry_instrumentation_kafka_python-${{ version }}.tar.gz
-  sha256: 082a7aca52489dd9b9bd479227a7dbe36edc20e9edf461b15eac1216ea49e63e
+  url: https://files.pythonhosted.org/packages/source/o/opentelemetry-instrumentation-kafka-python/opentelemetry_instrumentation_kafka_python-${{ version }}.tar.gz
+  sha256: 092cefcf56ab55ddf497c88cbb4d51b6d708b2206d8a6d420f04d6c7c0ca39cc
 
 build:
   number: 0
   noarch: python
-  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  script: ${{ PYTHON }} -m pip install . -vv
 
 requirements:
   host:
@@ -27,7 +27,7 @@ requirements:
     - opentelemetry-api >=1.5,<2.dev0
     - opentelemetry-instrumentation ==${{ version }}
     - opentelemetry-semantic-conventions ==${{ version }}
-    - kafka-python >=2.0,<3.0
+    - kafka-python >=2.0,<4.0
 
 tests:
   - python:
@@ -35,8 +35,8 @@ tests:
         - opentelemetry.instrumentation.kafka
       pip_check: true
       python_version:
-        - ${{ python_min }}.*
-        - "*"
+        - ${{ python_min }}
+        - '*'
 
 about:
   homepage: https://github.com/open-telemetry/opentelemetry-python-contrib/tree/main/instrumentation/opentelemetry-instrumentation-kafka-python
